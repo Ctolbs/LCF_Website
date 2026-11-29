@@ -1,16 +1,16 @@
 {
-  "updated": "2026-11-28",
-  "total_reviews": 4255,
+  "updated": "2026-11-29",
+  "total_reviews": 4257,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3472,
+    "airbnb": 3474,
     "direct": 19,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3894,
+      "count": 3896,
       "rating": 4.87
     },
     "detroit": {
@@ -20,7 +20,7 @@
   },
   "by_hood": {
     "granary": {
-      "count": 809,
+      "count": 811,
       "rating": 4.88,
       "city": "slc"
     },
@@ -30,8 +30,8 @@
       "city": "slc"
     },
     "downtown": {
-      "count": 1052,
-      "rating": 4.85,
+      "count": 1053,
+      "rating": 4.86,
       "city": "slc"
     },
     "sugarhood": {
@@ -97,7 +97,7 @@
     },
     "granary-loft": {
       "rating": 4.88,
-      "count": 154
+      "count": 155
     },
     "granary-twin-suites": {
       "rating": 4.83,
@@ -120,8 +120,8 @@
       "count": 195
     },
     "downtown-mountain-studio": {
-      "rating": 4.73,
-      "count": 105
+      "rating": 4.74,
+      "count": 106
     },
     "downtown-2king-townhome": {
       "rating": 4.87,
