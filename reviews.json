@@ -1,16 +1,16 @@
 {
-  "updated": "2026-11-29",
-  "total_reviews": 4257,
+  "updated": "2026-11-30",
+  "total_reviews": 4259,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3474,
-    "direct": 19,
+    "airbnb": 3475,
+    "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3896,
+      "count": 3898,
       "rating": 4.87
     },
     "detroit": {
@@ -20,17 +20,17 @@
   },
   "by_hood": {
     "granary": {
-      "count": 811,
+      "count": 810,
       "rating": 4.88,
       "city": "slc"
     },
     "9line": {
-      "count": 1948,
+      "count": 1949,
       "rating": 4.87,
       "city": "slc"
     },
     "downtown": {
-      "count": 1053,
+      "count": 1054,
       "rating": 4.86,
       "city": "slc"
     },
@@ -60,12 +60,12 @@
       "count": 95
     },
     "downtown-townhouse": {
-      "rating": 4.87,
+      "rating": 4.85,
       "count": 186
     },
     "downtown-townhome": {
       "rating": 4.85,
-      "count": 251
+      "count": 252
     },
     "brick-studio": {
       "rating": 4.78,
@@ -136,8 +136,8 @@
       "count": 259
     },
     "downtown-midmod": {
-      "rating": 4.74,
-      "count": 23
+      "rating": 4.75,
+      "count": 24
     },
     "sugarhood-east": {
       "rating": 4.91,
