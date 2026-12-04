@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-03",
-  "total_reviews": 4263,
+  "updated": "2026-12-04",
+  "total_reviews": 4265,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3479,
+    "airbnb": 3481,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3902,
+      "count": 3904,
       "rating": 4.87
     },
     "detroit": {
@@ -30,12 +30,12 @@
       "city": "slc"
     },
     "downtown": {
-      "count": 1054,
+      "count": 1055,
       "rating": 4.86,
       "city": "slc"
     },
     "sugarhood": {
-      "count": 84,
+      "count": 86,
       "rating": 4.86,
       "city": "slc"
     },
@@ -69,11 +69,11 @@
     },
     "brick-studio": {
       "rating": 4.78,
-      "count": 126
+      "count": 127
     },
     "sugarhood-penthouse": {
-      "rating": 4.74,
-      "count": 27
+      "rating": 4.75,
+      "count": 28
     },
     "modernwest-townhome": {
       "rating": 4.99,
