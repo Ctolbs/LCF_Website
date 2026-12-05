@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-04",
-  "total_reviews": 4265,
+  "updated": "2026-12-05",
+  "total_reviews": 4266,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3481,
+    "airbnb": 3482,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3904,
+      "count": 3905,
       "rating": 4.87
     },
     "detroit": {
@@ -35,7 +35,7 @@
       "city": "slc"
     },
     "sugarhood": {
-      "count": 86,
+      "count": 87,
       "rating": 4.86,
       "city": "slc"
     },
@@ -141,7 +141,7 @@
     },
     "sugarhood-east": {
       "rating": 4.91,
-      "count": 43
+      "count": 44
     },
     "9line-loft-ii": {
       "rating": 4.91,
