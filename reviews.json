@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-05",
-  "total_reviews": 4266,
+  "updated": "2026-12-06",
+  "total_reviews": 4269,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3482,
+    "airbnb": 3485,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3905,
+      "count": 3907,
       "rating": 4.87
     },
     "detroit": {
-      "count": 361,
-      "rating": 4.94
+      "count": 362,
+      "rating": 4.95
     }
   },
   "by_hood": {
@@ -25,12 +25,12 @@
       "city": "slc"
     },
     "9line": {
-      "count": 1951,
+      "count": 1950,
       "rating": 4.87,
       "city": "slc"
     },
     "downtown": {
-      "count": 1055,
+      "count": 1057,
       "rating": 4.86,
       "city": "slc"
     },
@@ -40,8 +40,8 @@
       "city": "slc"
     },
     "brush-park": {
-      "count": 361,
-      "rating": 4.94,
+      "count": 362,
+      "rating": 4.95,
       "city": "detroit"
     }
   },
@@ -88,8 +88,8 @@
       "count": 124
     },
     "lumber-barons-penthouse": {
-      "rating": 4.94,
-      "count": 145
+      "rating": 4.95,
+      "count": 146
     },
     "granary-west-403": {
       "rating": 4.67,
@@ -136,8 +136,8 @@
       "count": 259
     },
     "downtown-midmod": {
-      "rating": 4.75,
-      "count": 24
+      "rating": 4.76,
+      "count": 25
     },
     "sugarhood-east": {
       "rating": 4.91,
@@ -149,7 +149,7 @@
     },
     "salt-flats-323": {
       "rating": 4.85,
-      "count": 150
+      "count": 151
     }
   }
 }
