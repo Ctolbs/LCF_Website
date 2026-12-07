@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-06",
-  "total_reviews": 4269,
+  "updated": "2026-12-07",
+  "total_reviews": 4270,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3485,
+    "airbnb": 3486,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
@@ -14,7 +14,7 @@
       "rating": 4.87
     },
     "detroit": {
-      "count": 362,
+      "count": 363,
       "rating": 4.95
     }
   },
@@ -40,7 +40,7 @@
       "city": "slc"
     },
     "brush-park": {
-      "count": 362,
+      "count": 363,
       "rating": 4.95,
       "city": "detroit"
     }
@@ -85,7 +85,7 @@
     },
     "lumber-barons-mansion": {
       "rating": 4.9,
-      "count": 124
+      "count": 125
     },
     "lumber-barons-penthouse": {
       "rating": 4.95,
