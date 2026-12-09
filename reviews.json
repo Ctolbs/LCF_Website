@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-08",
-  "total_reviews": 4270,
+  "updated": "2026-12-09",
+  "total_reviews": 4271,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3486,
+    "airbnb": 3487,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3907,
+      "count": 3908,
       "rating": 4.87
     },
     "detroit": {
@@ -20,12 +20,12 @@
   },
   "by_hood": {
     "granary": {
-      "count": 813,
+      "count": 812,
       "rating": 4.88,
       "city": "slc"
     },
     "9line": {
-      "count": 1950,
+      "count": 1952,
       "rating": 4.87,
       "city": "slc"
     },
@@ -105,7 +105,7 @@
     },
     "downtown-king-queen-loft": {
       "rating": 4.94,
-      "count": 113
+      "count": 114
     },
     "downtown-twin-queens": {
       "rating": 4.79,
