@@ -410,13 +410,17 @@ footer{background:var(--forest);padding:56px;display:grid;grid-template-columns:
 .email-strip-eyebrow{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;font-weight:500;}
 .email-strip-heading{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--cream);margin-bottom:8px;line-height:1.2;}
 .email-strip-sub{font-size:13px;color:rgba(245,240,232,0.42);margin-bottom:28px;font-weight:300;}
-.email-strip-form{display:flex;gap:0;max-width:440px;margin:0 auto;border-radius:3px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.25);}
+.email-strip-form{display:flex;gap:0;max-width:560px;margin:0 auto;border-radius:3px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.25);}
 .email-strip-form input[type="email"]{flex:1;padding:14px 18px;border:none;background:rgba(255,255,255,0.08);color:var(--cream);font-size:13.5px;font-family:'Jost',sans-serif;outline:none;}
 .email-strip-form input[type="email"]::placeholder{color:rgba(245,240,232,0.3);}
 .email-strip-form button{padding:14px 22px;background:var(--amber);border:none;color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;white-space:nowrap;transition:background .2s;}
 .email-strip-form button:hover{background:#e8ad00;}
 .email-strip-form input[type="email"]:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;}
 .email-strip-note{font-size:10.5px;color:rgba(245,240,232,0.5);margin-top:12px;}
+@media(max-width:600px){.email-strip{padding:48px 20px;}.email-strip-heading{font-size:26px;}.email-strip-form{flex-direction:column;}.email-strip-form button{padding:14px;}}
+.signup-band{background:var(--cream);padding:40px 56px;}.signup-band .signup-mini{max-width:760px;margin:0 auto;}@media(max-width:600px){.signup-band{padding:28px 16px;}}
+.email-strip-form input.es-fname{flex:0 1 38%;min-width:0;padding:14px 18px;border:none;border-right:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.08);color:var(--cream);font-size:13.5px;font-family:'Jost',sans-serif;outline:none;}.email-strip-form input.es-fname::placeholder{color:rgba(245,240,232,0.3);}.email-strip-form input.es-fname:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;}.email-strip-form input[type="email"]{min-width:0;}
+.signup-mini{background:var(--parchment);border:1px solid var(--border);border-radius:3px;padding:22px 24px;}.signup-mini-eyebrow{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:6px;font-weight:500;}.signup-mini-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--forest);line-height:1.2;margin-bottom:4px;}.signup-mini-sub{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:14px;}.signup-mini-form{display:flex;flex-wrap:wrap;gap:8px;}.signup-mini-form input[type="text"],.signup-mini-form input[type="email"]{flex:1 1 160px;min-width:0;padding:12px 14px;border:1px solid rgba(15,18,24,0.18);border-radius:2px;background:#fff;color:var(--ink);font-size:13.5px;font-family:'Jost',sans-serif;}.signup-mini-form input[type="email"]{flex-grow:1.6;}.signup-mini-form input:focus-visible{outline:2px solid var(--forest);outline-offset:1px;}.signup-mini-form button{flex:0 0 auto;padding:12px 20px;background:var(--forest);border:none;border-radius:2px;color:var(--cream);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;white-space:nowrap;}.signup-mini-form button:hover{background:var(--ink);}.signup-mini-note{font-size:10.5px;color:var(--muted);margin-top:8px;}@media(max-width:600px){.signup-mini{padding:18px 16px;}.signup-mini-form{flex-direction:column;}.signup-mini-form input[type="text"],.signup-mini-form input[type="email"],.signup-mini-form button{flex:0 0 auto;width:100%;}.email-strip-form input.es-fname{flex:0 0 auto;border-right:none;border-bottom:1px solid rgba(255,255,255,0.1);}}
 
 /* EASTER EGG */
 .egg{display:none;position:fixed;inset:0;z-index:9999;background:var(--forest);flex-direction:column;align-items:center;justify-content:center;cursor:pointer;}
@@ -771,6 +775,22 @@ footer{background:var(--forest);padding:56px;display:grid;grid-template-columns:
   </div>
 </section>
 
+<!-- EMAIL SIGNUP -->
+<section class="signup-band" aria-label="Email signup">
+  <div class="signup-mini">
+    <div class="signup-mini-eyebrow">Returning-guest perks</div>
+    <div class="signup-mini-title">First dibs on open dates.</div>
+    <div class="signup-mini-sub">Join the list for returning-guest perks and an early heads-up when flats open up. A few emails a year.</div>
+    <form class="signup-mini-form" id="home-signup-form" data-src="home_mid" action="https://lakecityflats.us17.list-manage.com/subscribe/post?u=80cfa03b1a983242cea5f2fd8&amp;id=e03121d556&amp;f_id=00f9f4e0f0" method="post" target="_blank" novalidate>
+      <input type="text" name="FNAME" aria-label="First name (optional)" placeholder="First name (optional)" autocomplete="given-name">
+      <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" autocomplete="email" required>
+      <button type="submit">Count me in →</button>
+      <input type="text" name="b_80cfa03b1a983242cea5f2fd8_e03121d556" tabindex="-1" value="" style="display:none;" aria-hidden="true">
+    </form>
+    <div class="signup-mini-note">Unsubscribe anytime.</div>
+  </div>
+</section>
+
 <!-- AVAILABILITY SEARCH -->
 <section style="background:var(--forest);padding:72px 0 80px;border-top:1px solid rgba(255,255,255,0.07);" id="booking-section">
   <div style="max-width:960px;margin:0 auto;padding:0 48px;">
@@ -848,6 +868,7 @@ footer{background:var(--forest);padding:56px;display:grid;grid-template-columns:
 
 <script>
 function lcfTrack(e,p){ if(typeof gtag!=='undefined') gtag('event',e,p||{}); }
+document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(function(f){f.addEventListener('submit',function(){lcfTrack('email_signup',{source:f.dataset.src||'home_footer'});});});
 (function(){
   var CAL = 'https://api.hospitable.com/bookings/api/properties/';
   var hbpProps = [];
@@ -1392,12 +1413,13 @@ function lcfTrack(e,p){ if(typeof gtag!=='undefined') gtag('event',e,p||{}); }
 
 <!-- FOOTER -->
 <section class="email-strip">
-  <div class="email-strip-eyebrow">Stay in the loop</div>
-  <div class="email-strip-heading">New flats, powder days, and Detroit events.</div>
-  <div class="email-strip-sub">Occasional notes from the team. No spam, ever.</div>
+  <div class="email-strip-eyebrow">Returning-guest perks</div>
+  <div class="email-strip-heading">First dibs on open dates.</div>
+  <div class="email-strip-sub">Returning-guest perks, plus an early heads-up when flats open up. A few emails a year, never spam.</div>
   <form class="email-strip-form" action="https://lakecityflats.us17.list-manage.com/subscribe/post?u=80cfa03b1a983242cea5f2fd8&amp;id=e03121d556&amp;f_id=00f9f4e0f0" method="post" target="_blank" novalidate>
-    <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" required>
-    <button type="submit">Subscribe →</button>
+    <input type="text" name="FNAME" class="es-fname" aria-label="First name (optional)" placeholder="First name (optional)" autocomplete="given-name">
+    <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" autocomplete="email" required>
+    <button type="submit">Count me in →</button>
     <input type="text" name="b_80cfa03b1a983242cea5f2fd8_e03121d556" tabindex="-1" value="" style="display:none;" aria-hidden="true">
   </form>
   <div class="email-strip-note">Unsubscribe anytime.</div>

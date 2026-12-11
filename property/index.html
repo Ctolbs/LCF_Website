@@ -352,6 +352,21 @@ async function init() {
           ${reviewsHTML}
           <a href="../reviews/" style="font-size:12px;color:var(--forest-light);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;display:inline-block;margin-top:4px;">Read all guest reviews →</a>
         </div>
+
+        <div class="pp-section">
+          <div class="signup-mini">
+            <div class="signup-mini-eyebrow">Returning-guest perks</div>
+            <div class="signup-mini-title">First dibs on open dates.</div>
+            <div class="signup-mini-sub">Join the list for returning-guest perks and an early heads-up when flats open up. A few emails a year.</div>
+            <form class="signup-mini-form" id="pp-signup-form" data-src="property_page" action="https://lakecityflats.us17.list-manage.com/subscribe/post?u=80cfa03b1a983242cea5f2fd8&amp;id=e03121d556&amp;f_id=00f9f4e0f0" method="post" target="_blank" novalidate>
+              <input type="text" name="FNAME" aria-label="First name (optional)" placeholder="First name (optional)" autocomplete="given-name">
+              <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" autocomplete="email" required>
+              <button type="submit">Count me in →</button>
+              <input type="text" name="b_80cfa03b1a983242cea5f2fd8_e03121d556" tabindex="-1" value="" style="display:none;" aria-hidden="true">
+            </form>
+            <div class="signup-mini-note">Unsubscribe anytime.</div>
+          </div>
+        </div>
       </div>
 
       <div class="pp-right" id="book">
@@ -498,12 +513,13 @@ async function loadPrice(hospitable_id) {
 </script>
 
 <section class="email-strip">
-  <div class="email-strip-eyebrow">Stay in the loop</div>
-  <div class="email-strip-heading">New flats, powder days, and Detroit events.</div>
-  <div class="email-strip-sub">Occasional notes from the team. No spam, ever.</div>
+  <div class="email-strip-eyebrow">Returning-guest perks</div>
+  <div class="email-strip-heading">First dibs on open dates.</div>
+  <div class="email-strip-sub">Returning-guest perks, plus an early heads-up when flats open up. A few emails a year, never spam.</div>
   <form class="email-strip-form" action="https://lakecityflats.us17.list-manage.com/subscribe/post?u=80cfa03b1a983242cea5f2fd8&amp;id=e03121d556&amp;f_id=00f9f4e0f0" method="post" target="_blank" novalidate>
-    <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" required>
-    <button type="submit">Subscribe →</button>
+    <input type="text" name="FNAME" class="es-fname" aria-label="First name (optional)" placeholder="First name (optional)" autocomplete="given-name">
+    <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" autocomplete="email" required>
+    <button type="submit">Count me in →</button>
     <input type="text" name="b_80cfa03b1a983242cea5f2fd8_e03121d556" tabindex="-1" value="" style="display:none;" aria-hidden="true">
   </form>
   <div class="email-strip-note">Unsubscribe anytime.</div>
@@ -559,6 +575,7 @@ async function loadPrice(hospitable_id) {
 (function(){
   function lcfTrack(e,p){ if(typeof gtag!=='undefined') gtag('event',e,p||{}); }
   window.lcfTrack = lcfTrack;
+  document.addEventListener('submit',function(e){var f=e.target;if(f&&f.matches&&f.matches('.email-strip-form,.signup-mini-form'))lcfTrack('email_signup',{source:f.dataset.src||'property_footer',property_id:(typeof _lcfPropId!=='undefined'?_lcfPropId:'')});});
 
   /* Nav Book Direct */
   document.querySelectorAll('.nav-book').forEach(function(el){
