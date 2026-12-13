@@ -42,9 +42,18 @@ data.properties.forEach(prop => {
   // own copy, then location + book-direct CTA. ~120–150 chars (SERP-safe).
   const escAttr = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   let descHook = (prop.description || prop.meta).replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s/)[0].replace(/[ .]+$/, '');
-  descHook = descHook.length > 78
-    ? descHook.slice(0, 78).replace(/\s+\S*$/, '').replace(/[ ,;:—-]+$/, '') + '…'
-    : descHook + '.';
+  if (descHook.length > 78) {
+    // 12/13/2026: end on a clause break ("…Granary District.") instead of chopping mid-phrase ("…the…")
+    const cut = descHook.slice(0, 79);
+    // prefer a dash break (whole thought); a comma break only when there's no dash (else lists look complete when they aren't)
+    const dash = Math.max(cut.lastIndexOf(' — '), cut.lastIndexOf('; '));
+    const brk = dash >= 40 ? dash : (cut.indexOf(' — ') < 0 ? cut.lastIndexOf(', ') : -1);
+    descHook = brk >= 40
+      ? descHook.slice(0, brk).replace(/[ ,;:—-]+$/, '') + '.'
+      : cut.replace(/\s+\S*$/, '').replace(/[ ,;:—-]+$/, '') + '…';
+  } else {
+    descHook = descHook + '.';
+  }
   const pageDesc = escAttr(`${descHook} Book direct in ${hoodName}, ${cityFull} — no Airbnb fees.`);
   const pageUrl = `${SITE_BASE}/property/${prop.id}/`;
   const pageImg = prop.photos[0] || prop.image;
@@ -160,7 +169,9 @@ data.properties.forEach(prop => {
     'brush-park': ['🏒 2 min walk to Little Caesars Arena', '🚶 Steps from Woodward Ave', '🎵 10 min to Eastern Market'],
   };
   const hoodHooks = WALK_HOOKS[prop.hood] || [];
-  const galleryHtml = `<div class="pp-gallery"><div class="pp-gallery-main"><img class="pp-gallery-main-img" src="${photos[0]}" alt="${esc(prop.name)}"></div>${photos.length > 1 ? `<div class="pp-gallery-sub">${photos.slice(1, 4).map(p => `<div class="pp-gallery-sub-img"><img src="${p}" alt="${esc(prop.name)}" loading="lazy"></div>`).join('')}${photos.length > 4 ? `<div class="pp-gallery-sub-img" style="position:relative;"><img src="${photos[photos.length - 1]}" alt="${esc(prop.name)}" loading="lazy"><div class="pp-gallery-more">View all ${photos.length} photos</div></div>` : ''}</div>` : ''}</div>`;
+    // 12/13/2026: descriptive, unique alt text per photo (was just the unit name on every image) — helps Google Images
+  const photoAlt = i => `${prop.name} in ${hoodName}, ${cityFull} — photo ${i + 1}`;
+  const galleryHtml = `<div class="pp-gallery"><div class="pp-gallery-main"><img class="pp-gallery-main-img" src="${photos[0]}" alt="${esc(photoAlt(0))}"></div>${photos.length > 1 ? `<div class="pp-gallery-sub">${photos.slice(1, 4).map((p, j) => `<div class="pp-gallery-sub-img"><img src="${p}" alt="${esc(photoAlt(j + 1))}" loading="lazy"></div>`).join('')}${photos.length > 4 ? `<div class="pp-gallery-sub-img" style="position:relative;"><img src="${photos[photos.length - 1]}" alt="${esc(photoAlt(photos.length - 1))}" loading="lazy"><div class="pp-gallery-more">View all ${photos.length} photos</div></div>` : ''}</div>` : ''}</div>`;
   const featuresHtml = [`<span class="pp-badge pp-badge-loc">${isSlc ? '🏔' : '🏛'} ${esc(cityFull)}</span>`, `<span class="pp-badge pp-badge-loc">${esc(hoodLabel)}</span>`, ...(prop.features || []).map(f => `<span class="pp-badge pp-badge-feat">${esc(f)}</span>`)].join('');
   const amenitiesHtml = (prop.amenities || []).map(a => `<div class="pp-amenity">${esc(a)}</div>`).join('');
   const hooksHtml = hoodHooks.length ? `<div style="display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 22px;">${hoodHooks.map(h => `<span style="display:inline-flex;align-items:center;padding:5px 12px;background:var(--parchment);border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--muted);">${esc(h)}</span>`).join('')}</div>` : '';
@@ -351,3 +362,26 @@ CARD_TARGETS.forEach(t => {
   console.log(`Static cards injected: ${t.file} #${t.id} (${list.length} links)`);
 });
 console.log('Done — static property-card links injected on landing pages.');
+
+// ── Image sitemap (12/13/2026) ──────────────────────────────────────────────
+// List every property photo under its page in sitemap.xml so Google Images can
+// index them. Idempotent: strips prior <image:image> entries and rewrites them.
+{
+  const fp = path.join(ROOT, 'sitemap.xml');
+  let sm = fs.readFileSync(fp, 'utf8');
+  sm = sm.replace(/\n\s*<image:image>[\s\S]*?<\/image:image>/g, '');
+  if (!sm.includes('xmlns:image=')) sm = sm.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">');
+  const escX = u => String(u).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let n = 0, pages = 0;
+  data.properties.forEach(prop => {
+    const loc = `<loc>${SITE_BASE}/property/${prop.id}/</loc>`;
+    const i = sm.indexOf(loc);
+    if (i < 0) { console.warn(`  sitemap: no <url> for ${prop.id}`); return; }
+    const end = sm.indexOf('</url>', i);
+    const imgs = [...new Set(prop.photos || [])].map(u => `\n    <image:image><image:loc>${escX(u)}</image:loc></image:image>`).join('');
+    sm = sm.slice(0, end).replace(/\s*$/, '') + imgs + '\n  ' + sm.slice(end);
+    n += (prop.photos || []).length; pages++;
+  });
+  fs.writeFileSync(fp, sm, 'utf8');
+  console.log(`Image sitemap: ${n} photos across ${pages} property pages.`);
+}
