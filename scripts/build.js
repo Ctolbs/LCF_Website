@@ -45,7 +45,9 @@ data.properties.forEach(prop => {
   if (descHook.length > 78) {
     // 12/13/2026: end on a clause break ("…Granary District.") instead of chopping mid-phrase ("…the…")
     const cut = descHook.slice(0, 79);
-    const brk = Math.max(cut.lastIndexOf(' — '), cut.lastIndexOf(', '), cut.lastIndexOf('; '));
+    // prefer a dash break (whole thought); a comma break only when there's no dash (else lists look complete when they aren't)
+    const dash = Math.max(cut.lastIndexOf(' — '), cut.lastIndexOf('; '));
+    const brk = dash >= 40 ? dash : (cut.indexOf(' — ') < 0 ? cut.lastIndexOf(', ') : -1);
     descHook = brk >= 40
       ? descHook.slice(0, brk).replace(/[ ,;:—-]+$/, '') + '.'
       : cut.replace(/\s+\S*$/, '').replace(/[ ,;:—-]+$/, '') + '…';
