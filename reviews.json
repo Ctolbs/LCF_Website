@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-12",
-  "total_reviews": 4272,
+  "updated": "2026-12-13",
+  "total_reviews": 4275,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3488,
+    "airbnb": 3491,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3908,
+      "count": 3909,
       "rating": 4.87
     },
     "detroit": {
-      "count": 364,
+      "count": 366,
       "rating": 4.95
     }
   },
@@ -25,12 +25,12 @@
       "city": "slc"
     },
     "9line": {
-      "count": 1952,
+      "count": 1951,
       "rating": 4.87,
       "city": "slc"
     },
     "downtown": {
-      "count": 1057,
+      "count": 1058,
       "rating": 4.86,
       "city": "slc"
     },
@@ -40,7 +40,7 @@
       "city": "slc"
     },
     "brush-park": {
-      "count": 364,
+      "count": 366,
       "rating": 4.95,
       "city": "detroit"
     }
@@ -69,7 +69,7 @@
     },
     "brick-studio": {
       "rating": 4.78,
-      "count": 127
+      "count": 128
     },
     "sugarhood-penthouse": {
       "rating": 4.75,
@@ -84,12 +84,12 @@
       "count": 20
     },
     "lumber-barons-mansion": {
-      "rating": 4.9,
-      "count": 126
+      "rating": 4.91,
+      "count": 127
     },
     "lumber-barons-penthouse": {
       "rating": 4.95,
-      "count": 146
+      "count": 147
     },
     "granary-west-403": {
       "rating": 4.67,
