@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-13",
-  "total_reviews": 4275,
+  "updated": "2026-12-14",
+  "total_reviews": 4276,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3491,
+    "airbnb": 3492,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3909,
+      "count": 3910,
       "rating": 4.87
     },
     "detroit": {
@@ -20,7 +20,7 @@
   },
   "by_hood": {
     "granary": {
-      "count": 812,
+      "count": 814,
       "rating": 4.88,
       "city": "slc"
     },
@@ -77,7 +77,7 @@
     },
     "modernwest-townhome": {
       "rating": 4.99,
-      "count": 94
+      "count": 95
     },
     "9line-loft": {
       "rating": 4.7,
