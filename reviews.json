@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-14",
-  "total_reviews": 4276,
+  "updated": "2026-12-15",
+  "total_reviews": 4278,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3492,
+    "airbnb": 3494,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3910,
+      "count": 3912,
       "rating": 4.87
     },
     "detroit": {
@@ -20,12 +20,12 @@
   },
   "by_hood": {
     "granary": {
-      "count": 814,
+      "count": 813,
       "rating": 4.88,
       "city": "slc"
     },
     "9line": {
-      "count": 1951,
+      "count": 1954,
       "rating": 4.87,
       "city": "slc"
     },
@@ -80,8 +80,8 @@
       "count": 95
     },
     "9line-loft": {
-      "rating": 4.7,
-      "count": 20
+      "rating": 4.71,
+      "count": 21
     },
     "lumber-barons-mansion": {
       "rating": 4.91,
@@ -117,7 +117,7 @@
     },
     "downtown-designer-2king": {
       "rating": 4.81,
-      "count": 196
+      "count": 197
     },
     "downtown-mountain-studio": {
       "rating": 4.74,
