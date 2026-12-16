@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-15",
-  "total_reviews": 4278,
+  "updated": "2026-12-16",
+  "total_reviews": 4279,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3494,
+    "airbnb": 3495,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3912,
+      "count": 3913,
       "rating": 4.87
     },
     "detroit": {
@@ -25,7 +25,7 @@
       "city": "slc"
     },
     "9line": {
-      "count": 1954,
+      "count": 1955,
       "rating": 4.87,
       "city": "slc"
     },
@@ -60,8 +60,8 @@
       "count": 96
     },
     "downtown-townhouse": {
-      "rating": 4.85,
-      "count": 186
+      "rating": 4.84,
+      "count": 187
     },
     "downtown-townhome": {
       "rating": 4.85,
