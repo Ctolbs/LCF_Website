@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-20",
-  "total_reviews": 4279,
+  "updated": "2026-12-21",
+  "total_reviews": 4283,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3495,
+    "airbnb": 3499,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3913,
+      "count": 3917,
       "rating": 4.87
     },
     "detroit": {
@@ -20,7 +20,7 @@
   },
   "by_hood": {
     "granary": {
-      "count": 813,
+      "count": 816,
       "rating": 4.88,
       "city": "slc"
     },
@@ -30,7 +30,7 @@
       "city": "slc"
     },
     "downtown": {
-      "count": 1058,
+      "count": 1059,
       "rating": 4.86,
       "city": "slc"
     },
@@ -69,7 +69,7 @@
     },
     "brick-studio": {
       "rating": 4.78,
-      "count": 128
+      "count": 129
     },
     "sugarhood-penthouse": {
       "rating": 4.75,
@@ -77,7 +77,7 @@
     },
     "modernwest-townhome": {
       "rating": 4.99,
-      "count": 95
+      "count": 96
     },
     "9line-loft": {
       "rating": 4.71,
@@ -92,8 +92,8 @@
       "count": 147
     },
     "granary-west-403": {
-      "rating": 4.67,
-      "count": 80
+      "rating": 4.68,
+      "count": 81
     },
     "granary-loft": {
       "rating": 4.88,
@@ -129,7 +129,7 @@
     },
     "downtown-king-queen-garage": {
       "rating": 4.9,
-      "count": 299
+      "count": 300
     },
     "downtown-penthouse-view": {
       "rating": 4.86,
