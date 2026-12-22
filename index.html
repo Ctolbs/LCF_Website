@@ -1201,6 +1201,37 @@ document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(functio
       .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function(data){ bsCalCache[hid] = data; return data; });
   }
+  // Nearest open N-night window from the cached calendar (no extra API call).
+  // Same rules as the hero panel's hbpFindAlt: scans -21..+45 days, respects min stay.
+  function bsFindAlt(data, ci, nights) {
+    if (!data || !nights) return null;
+    var f = function(d){ return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); };
+    var addDays = function(base, n){ var x = new Date(base); x.setDate(x.getDate() + n); return x; };
+    var reqStart = new Date(ci + 'T00:00:00');
+    var today = new Date(f(new Date()) + 'T00:00:00');
+    var scan = addDays(reqStart, -21);
+    if (scan < today) scan = today;
+    var scanEnd = addDays(reqStart, 45), best = null, bestShift = Infinity;
+    for (var d = new Date(scan); d <= scanEnd; d.setDate(d.getDate()+1)) {
+      var day0 = data[f(d) + 'T00:00'];
+      if (day0 && day0.min_stay && nights < day0.min_stay) continue;
+      var ok = true, total = 0;
+      for (var i=0; i<nights; i++) {
+        var day = data[f(addDays(d, i)) + 'T00:00'];
+        if (!day || !day.available) { ok = false; break; }
+        total += day.price;
+      }
+      if (!ok) continue;
+      var shift = Math.round(Math.abs((d - reqStart) / 86400000));
+      if (shift > 0 && shift < bestShift) {
+        bestShift = shift;
+        best = { ci: f(d), co: f(addDays(d, nights)), nights: nights, totalPrice: Math.round(total),
+                 avgNightly: Math.round(total/nights), shiftDays: shift };
+      }
+    }
+    return best;
+  }
+
   function checkProp(hid, ci, co) {
     return bsGetCal(hid)
       .then(function(data){
@@ -1247,15 +1278,18 @@ document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(functio
           '<div class="lcf-qt" style="font-size:11px;color:var(--muted);line-height:1.45;margin-bottom:14px;"></div></div>' +
       '<button class="bs-book-btn" data-hid="' + p.hospitable_id + '" data-pid="' + p.id + '">Book Direct &#8594;</button>';
     if (window.lcfQuote) lcfQuote.fill(card.querySelector('.lcf-qt'), p.hospitable_id, avail, document.getElementById('bs-guests').value);
+    if (avail.shiftDays) {  // nearby-dates card: show the dates and book exactly those
+      card.querySelector('.bs-book-btn').innerHTML = fmtDate(avail.ci) + ' &ndash; ' + fmtDate(avail.co) + ' &middot; Book &#8594;';
+    }
     card.querySelector('.bs-book-btn').addEventListener('click', function(){
-      openIframe(this.dataset.hid, this.dataset.pid);
+      openIframe(this.dataset.hid, this.dataset.pid, avail.shiftDays ? avail.ci : null, avail.shiftDays ? avail.co : null);
     });
     return card;
   }
 
-  function openIframe(hid, pid) {
-    var ci = document.getElementById('bs-checkin').value;
-    var co = document.getElementById('bs-checkout').value;
+  function openIframe(hid, pid, ciOverride, coOverride) {
+    var ci = ciOverride || document.getElementById('bs-checkin').value;
+    var co = coOverride || document.getElementById('bs-checkout').value;
     var guests = document.getElementById('bs-guests').value || '2';
     var url = 'property/' + pid + '/' + (ci && co ? '?checkin=' + ci + '&checkout=' + co + '&adults=' + guests : '?adults=' + guests);
     if (typeof lcfTrack !== 'undefined') lcfTrack('booking_navigate', {property_id: pid, checkin: ci, checkout: co, source: 'booking_section'});
@@ -1312,9 +1346,27 @@ document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(functio
           '<p style="font-size:15px;font-weight:400;color:var(--cream);margin-bottom:8px;">Couldn\'t reach availability data</p>' +
           '<p style="font-size:13px;color:rgba(245,243,237,0.5);font-weight:300;">Please try again in a moment, or <a href="mailto:contact@lakecityflats.com" style="color:var(--gold);text-decoration:none;">contact us</a> to check directly.</p>';
         noAvail.style.display = 'block';
+      } else if (available.length === 0 && (function(){
+        // Exact dates are full: show the nearest open stays instead of a dead end.
+        var reqNights = getNights(ci, co).length, alts = [];
+        candidates.forEach(function(p){
+          var alt = bsFindAlt(bsCalCache[p.hospitable_id], ci, reqNights);
+          if (alt) alts.push({p:p, a:alt});
+        });
+        if (!alts.length) return false;
+        alts.sort(function(a,b){ return (a.a.shiftDays - b.a.shiftDays) || (a.a.avgNightly - b.a.avgNightly); });
+        alts = alts.slice(0, 3);
+        document.getElementById('bs-result-count').textContent = 'Nothing open for those exact dates';
+        document.getElementById('bs-result-dates').textContent = 'These are available nearby';
+        alts.forEach(function(x){ cards.appendChild(renderCard(x.p, x.a)); });
+        if (typeof lcfTrack !== 'undefined') lcfTrack('no_availability_alts', {checkin:ci, checkout:co, guests:guests, alts:alts.length, source:'booking_section'});
+        return true;
+      })()) {
+        // nearby alternatives rendered above
       } else if (available.length === 0) {
         document.getElementById('bs-result-count').textContent = '';
         document.getElementById('bs-result-dates').textContent = '';
+        if (typeof lcfTrack !== 'undefined') lcfTrack('no_availability', {checkin:ci, checkout:co, guests:guests, source:'booking_section'});
         noAvail.innerHTML = '<div style="font-size:32px;margin-bottom:16px;">&#128532;</div>' +
           '<p style="font-size:16px;font-weight:400;color:var(--cream);margin-bottom:8px;">No flats available for those dates</p>' +
           '<p style="font-size:13px;color:rgba(245,243,237,0.5);font-weight:300;">Try adjusting your dates or guest count, or <a href="mailto:contact@lakecityflats.com" style="color:var(--gold);text-decoration:none;">contact us</a> and we\'ll help.</p>';
