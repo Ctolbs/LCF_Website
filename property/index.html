@@ -370,9 +370,9 @@ async function init() {
       </div>
 
       <div class="pp-right" id="book">
-        <div class="pp-nudge" id="pp-nudge">Book direct → <strong>always cheaper</strong> than Airbnb. No Airbnb fees.</div>
+        <div class="pp-nudge" id="pp-nudge">Book direct → <strong>with the people who run the flat</strong>. No Airbnb fees.</div>
         <div class="pp-widget-wrapper">
-          <div class="pp-direct-banner"><span class="pp-direct-icon">🤝</span><span>Always cheaper direct · No Airbnb fees · Secure via Stripe</span></div>
+          <div class="pp-direct-banner"><span class="pp-direct-icon">🤝</span><span>Book with the owners · No Airbnb fees · Secure via Stripe</span></div>
           <div class="pp-trust-row">
             <div class="pp-trust-item"><div class="pp-trust-item-icon">🔒</div><div class="pp-trust-item-label">Stripe</div></div>
             <div class="pp-trust-item"><div class="pp-trust-item-icon">⚡</div><div class="pp-trust-item-label">Instant confirm</div></div>
@@ -380,7 +380,7 @@ async function init() {
           </div>
           ${prop.hospitable_id ? `
           <div id="hospitable-booking" style="min-height:900px;"></div>
-          <p style="font-size:10.5px;color:var(--muted);text-align:center;line-height:1.5;padding:8px 16px 12px;">🔒 Secure via Stripe · Skip Airbnb's service fee · Always cheaper direct</p>` : `
+          <p style="font-size:10.5px;color:var(--muted);text-align:center;line-height:1.5;padding:8px 16px 12px;">🔒 Secure via Stripe · Skip Airbnb's service fee · Book with the owners</p>` : `
           <div class="pp-cta-block">
             <a href="${prop.url}" rel="noopener noreferrer" target="_blank" class="pp-cta-primary">Check availability →</a>
             <a href="mailto:contact@lakecityflats.com?subject=Inquiry: ${encodeURIComponent(prop.name)}" class="pp-cta-secondary">Ask us anything</a>
