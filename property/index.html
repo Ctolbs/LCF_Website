@@ -74,6 +74,7 @@
 .pp-sticky-btn{border:none;cursor:pointer;}
 </style>
 <!-- Google tag (gtag.js) -->
+<script src="/js/lcf-search.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-24FKZQFX23"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -434,18 +435,12 @@ async function init() {
   }
   // Load prices for similar property cards
   if (similar.length) {
-    const _fl = d => d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
-    const _today = _fl(new Date());
-    const _end30 = _fl(new Date(Date.now()+30*864e5));
     similar.forEach(s => {
       if (!s.hospitable_id) return;
-      fetch('https://api.hospitable.com/bookings/api/properties/'+s.hospitable_id+'/calendar?start_date='+_today+'&end_date='+_end30)
-        .then(r=>r.ok?r.json():{}).then(cal=>{
-          const prices=Object.values(cal).filter(d=>d.available&&d.price>0).map(d=>d.price);
-          if (!prices.length) return;
-          const el=document.getElementById('sim-price-'+s.id);
-          if (el) el.textContent='From $'+Math.round(Math.min(...prices))+'/night';
-        }).catch(()=>{});
+      lcfFrom(s.hospitable_id).then(min => {
+        const el = document.getElementById('sim-price-'+s.id);
+        if (el && min) el.textContent = 'From $' + min + '/night';
+      });
     });
   }
 
@@ -487,16 +482,8 @@ init();
 
 async function loadPrice(hospitable_id) {
   try {
-    const _fl = d => d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
-    const today = new Date();
-    const start = _fl(today);
-    const end = _fl(new Date(today.getTime() + 30*24*60*60*1000));
-    const resp = await fetch('https://api.hospitable.com/bookings/api/properties/' + hospitable_id + '/calendar?start_date=' + start + '&end_date=' + end);
-    if (!resp.ok) return;
-    const cal = await resp.json();
-    const prices = Object.values(cal).filter(d => d.available && d.price > 0).map(d => d.price);
-    if (!prices.length) return;
-    const min = Math.round(Math.min(...prices));
+    const min = await lcfFrom(hospitable_id);
+    if (!min) return;
     const fmt = '$' + min;
 
     const priceLine = document.getElementById('pp-price-line');

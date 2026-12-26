@@ -941,12 +941,7 @@ document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(functio
   // guest count) is answered from cache — total API calls are capped at ~26.
   var hbpCalCache = {};
   function hbpGetCal(hid) {
-    if (hbpCalCache[hid] !== undefined) return Promise.resolve(hbpCalCache[hid]);
-    var s = fmt(new Date());
-    var e = fmt(new Date(Date.now() + 365*86400000));
-    return fetch(CAL + hid + '/calendar?start_date=' + s + '&end_date=' + e)
-      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function(data){ hbpCalCache[hid] = data; return data; });
+    return lcfCal(hid).then(function(data){ hbpCalCache[hid] = data; return data; });
   }
   function hbpCheckProp(hid, ci, co) {
     return hbpGetCal(hid)
@@ -1125,6 +1120,7 @@ document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(functio
 
       btn.textContent = 'Check Availability';
       btn.disabled = false;
+      lcfUnchecked(status, btn, checks);
     });
   });
 
@@ -1194,12 +1190,7 @@ document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(functio
   // repeat searches (any dates/guests) don't re-hit the rate-limited endpoint.
   var bsCalCache = {};
   function bsGetCal(hid) {
-    if (bsCalCache[hid] !== undefined) return Promise.resolve(bsCalCache[hid]);
-    var f = function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
-    var s = f(new Date()), e = f(new Date(Date.now()+365*86400000));
-    return fetch(CAL + hid + '/calendar?start_date=' + s + '&end_date=' + e)
-      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function(data){ bsCalCache[hid] = data; return data; });
+    return lcfCal(hid).then(function(data){ bsCalCache[hid] = data; return data; });
   }
   // Nearest open N-night window from the cached calendar (no extra API call).
   // Same rules as the hero panel's hbpFindAlt: scans -21..+45 days, respects min stay.
@@ -1380,6 +1371,7 @@ document.querySelectorAll('.email-strip-form,.signup-mini-form').forEach(functio
 
       btn.textContent = 'Check Availability';
       btn.disabled = false;
+      lcfUnchecked(status, btn, checks);
       results.scrollIntoView({behavior:'smooth', block:'start'});
     });
   });

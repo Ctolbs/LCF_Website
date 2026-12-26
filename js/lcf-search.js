@@ -17,22 +17,33 @@
 (function () {
   if (window.lcfQuote) return;
   var API = 'https://api.hospitable.com/bookings/api/properties/';
-  // Hospitable's public booking API allows 60 requests/minute per visitor IP,
-  // shared by the calendar, quote AND the booking widget on the property page.
-  // A search already spends up to ~26 calendar calls, so quotes are capped well
-  // below the limit to leave headroom for the widget a guest clicks through to.
+  // Hospitable's public booking API allows about 30 requests/minute per visitor
+  // IP (measured 12/26/2026; it used to be 60), shared by calendar and quote.
+  // A full search spends 26 calendar calls, so every call is counted here and
+  // quotes only use what is left.
+  var LIMIT = 28, CAL_ACTIVE = 5, CAL_TTL = 10 * 60000;
   var MAX_ACTIVE = 3;      // concurrent quote requests
   var PER_MINUTE = 10;     // max quote requests in any rolling 60s
   var TIMEOUT_MS = 10000;
   var cache = {};          // key -> Promise<{total:number}|null>
   var queue = [], active = 0, sent = [], pausedUntil = 0;
 
+  // Calls made in the last minute, kept per tab so a page change doesn't reset it.
+  function recent() {
+    try { return JSON.parse(sessionStorage.getItem('lcfCalls') || '[]').filter(function (t) { return Date.now() - t < 60000; }); }
+    catch (e) { return []; }
+  }
+  function count() {
+    try { sessionStorage.setItem('lcfCalls', JSON.stringify(recent().concat(Date.now()))); } catch (e) {}
+  }
+
   function allowed() {
     var now = Date.now();
-    if (now < pausedUntil) return false;
+    if (now < pausedUntil || recent().length >= LIMIT) return false;
     while (sent.length && now - sent[0] > 60000) sent.shift();
     if (sent.length >= PER_MINUTE) return false;
     sent.push(now);
+    count();
     return true;
   }
 
@@ -107,6 +118,86 @@
   }
 
   window.lcfQuote = { get: get, fill: fill, fallback: fallback };
+
+  // ── Shared calendars ─────────────────────────────────────────────────────
+  // One year per flat, fetched once and reused by every search, "From $X" price
+  // and property page in this tab for 10 minutes. Rejects if it can't be read,
+  // so callers can tell "not checked" from "not available".
+  var cals = {}, calQueue = [], calActive = 0;
+  function day(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function stored(hid) {
+    try {
+      var j = JSON.parse(sessionStorage.getItem('lcfCal:' + hid));
+      if (!j || Date.now() - j.t > CAL_TTL) return null;
+      var out = {};
+      Object.keys(j.d).forEach(function (k) { var v = j.d[k]; out[k + 'T00:00'] = { price: v[0], available: !!v[1], min_stay: v[2] }; });
+      return out;
+    } catch (e) { return null; }
+  }
+  function store(hid, data) {
+    var d = {};
+    Object.keys(data).forEach(function (k) { var v = data[k]; d[k.slice(0, 10)] = [v.price, v.available ? 1 : 0, v.min_stay]; });
+    try { sessionStorage.setItem('lcfCal:' + hid, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+  }
+
+  function fetchCal(hid, retried) {
+    count();
+    var url = API + encodeURIComponent(hid) + '/calendar?start_date=' + day(new Date()) + '&end_date=' + day(new Date(Date.now() + 365 * 86400000));
+    return fetch(url).then(function (r) {
+      if (r.status === 429) {
+        var secs = parseInt(r.headers.get('Retry-After'), 10) || 60;
+        if (!retried && secs <= 8) return wait(secs * 1000 + 300).then(function () { return fetchCal(hid, true); });
+        pausedUntil = Date.now() + secs * 1000;
+      }
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json().then(function (data) { store(hid, data); return data; });
+    });
+  }
+  function calPump() {
+    while (calActive < CAL_ACTIVE && calQueue.length) { calActive++; calQueue.shift()(); }
+  }
+  function calDone() { calActive--; calPump(); }
+
+  window.lcfCal = function (hid) {
+    var c = cals[hid];
+    if (c && Date.now() - c.t < CAL_TTL) return c.p;
+    var kept = stored(hid);
+    var p = kept ? Promise.resolve(kept) : new Promise(function (resolve, reject) {
+      calQueue.push(function () { fetchCal(hid).then(resolve, reject).then(calDone); });
+      calPump();
+    });
+    cals[hid] = { t: Date.now(), p: p };
+    p.catch(function () { delete cals[hid]; });   // failed: the next search tries again
+    return p;
+  };
+
+  // Lowest open nightly rate in the next 30 days, or null.
+  window.lcfFrom = function (hid) {
+    var end = day(new Date(Date.now() + 30 * 86400000));
+    return window.lcfCal(hid).then(function (cal) {
+      var prices = Object.keys(cal).filter(function (k) { return k.slice(0, 10) <= end && cal[k].available && cal[k].price > 0; })
+        .map(function (k) { return cal[k].price; });
+      return prices.length ? Math.round(Math.min.apply(null, prices)) : null;
+    }).catch(function () { return null; });
+  };
+
+  // Some flats couldn't be checked: say so and let the guest check the rest,
+  // instead of showing a short list as if it were everything.
+  window.lcfUnchecked = function (statusEl, btn, checks) {
+    var n = checks.filter(function (x) { return x.err; }).length;
+    if (!statusEl || !n || n === checks.length) return;
+    statusEl.innerHTML = '';
+    statusEl.appendChild(document.createTextNode(n + ' more flat' + (n === 1 ? '' : 's') + ' not checked yet. '));
+    var a = document.createElement('button');
+    a.type = 'button';
+    a.textContent = 'Check the rest';
+    a.style.cssText = 'background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;';
+    a.addEventListener('click', function () { btn.click(); });
+    statusEl.appendChild(a);
+    statusEl.style.display = 'block';
+  };
 
   // Rebuild a guest <select> so it offers 1..max where max is the largest
   // `sleeps` among the flats that widget searches (from properties.json), so we
