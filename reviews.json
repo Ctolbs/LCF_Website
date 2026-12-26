@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-25",
-  "total_reviews": 4283,
+  "updated": "2026-12-26",
+  "total_reviews": 4284,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3499,
+    "airbnb": 3500,
     "direct": 20,
     "booking": 6,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3917,
+      "count": 3918,
       "rating": 4.87
     },
     "detroit": {
@@ -25,7 +25,7 @@
       "city": "slc"
     },
     "9line": {
-      "count": 1955,
+      "count": 1957,
       "rating": 4.87,
       "city": "slc"
     },
@@ -105,7 +105,7 @@
     },
     "downtown-king-queen-loft": {
       "rating": 4.94,
-      "count": 114
+      "count": 115
     },
     "downtown-twin-queens": {
       "rating": 4.79,
