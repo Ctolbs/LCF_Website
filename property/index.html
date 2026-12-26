@@ -339,6 +339,7 @@ async function init() {
         <div class="pp-section">
           <div class="pp-section-label">What's included</div>
           <div class="pp-amenity-grid">${amenitiesHTML}</div>
+          ${prop.pets_allowed ? '<p style="font-size:14px;color:var(--muted);margin-top:16px;">Pets welcome · $200 flat per stay</p>' : ''}
         </div>
 
         <div class="pp-section">
@@ -614,6 +615,9 @@ async function loadPrice(hospitable_id) {
 (function(){
   if(/Instagram|FBAN|FBAV|FB_IAB|FB4A/.test(navigator.userAgent||'')||/\.html.*fbclid/.test(location.search))
     document.getElementById('iab-bar').style.display='block';
+  // sit above the sticky Book bar instead of covering its button
+  function lift(){var b=document.querySelector('.pp-sticky-bar'),i=document.getElementById('iab-bar');if(i)i.style.bottom=(b&&getComputedStyle(b).display!=='none'?b.offsetHeight:0)+'px';}
+  lift();addEventListener('load',lift);addEventListener('resize',lift);setTimeout(lift,1500);
 })();
 </script>
 <script>

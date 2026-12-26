@@ -65,6 +65,9 @@
 .cp-hero-sub{font-size:16px;color:rgba(245,240,232,0.88);margin-top:22px;font-weight:300;line-height:1.65;max-width:480px;text-shadow:0 1px 8px rgba(0,0,0,0.55);}
 .cp-hero-cta{margin-top:38px;display:inline-block;background:var(--amber);color:var(--ink);padding:14px 32px;border-radius:2px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:background .2s,transform .15s;}
 .cp-hero-cta:hover{background:#e8ae00;transform:translateY(-1px);}
+.cp-hero-cta.ghost{background:transparent;color:var(--cream);border:1px solid rgba(245,243,237,0.55);margin-left:10px;}
+.cp-hero-cta.ghost:hover{background:rgba(245,243,237,0.12);}
+@media(max-width:480px){.cp-hero-cta{padding:14px 20px;}}
 
 /* Properties section */
 .cp-props{background:var(--forest);padding:72px 80px;}
@@ -181,7 +184,8 @@
     <div class="cp-eyebrow fu fu1">Mountain West · Utah</div>
     <h1 class="cp-hero-h1 fu fu2">Salt Lake<br>City</h1>
     <p class="cp-hero-sub fu fu3">Ski some of the best powder on Earth in the morning, walk to dinner in the evening. 24 flats across four of SLC's most walkable, characterful neighborhoods.</p>
-    <a href="#properties" class="cp-hero-cta fu fu4">Browse all flats →</a>
+    <a href="#book" class="cp-hero-cta fu fu4">Check dates →</a>
+    <a href="#properties" class="cp-hero-cta ghost fu fu4">Browse flats</a>
   </div>
 </section>
 
