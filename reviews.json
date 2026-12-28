@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-27",
-  "total_reviews": 4285,
+  "updated": "2026-12-28",
+  "total_reviews": 4287,
   "average_rating": 4.88,
   "by_source": {
-    "airbnb": 3501,
+    "airbnb": 3502,
     "direct": 20,
-    "booking": 6,
+    "booking": 7,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3918,
+      "count": 3919,
       "rating": 4.87
     },
     "detroit": {
-      "count": 367,
+      "count": 368,
       "rating": 4.95
     }
   },
@@ -25,7 +25,7 @@
       "city": "slc"
     },
     "9line": {
-      "count": 1957,
+      "count": 1958,
       "rating": 4.87,
       "city": "slc"
     },
@@ -40,7 +40,7 @@
       "city": "slc"
     },
     "brush-park": {
-      "count": 367,
+      "count": 368,
       "rating": 4.95,
       "city": "detroit"
     }
@@ -89,7 +89,7 @@
     },
     "lumber-barons-penthouse": {
       "rating": 4.95,
-      "count": 147
+      "count": 148
     },
     "granary-west-403": {
       "rating": 4.68,
@@ -144,8 +144,8 @@
       "count": 44
     },
     "9line-loft-ii": {
-      "rating": 4.91,
-      "count": 11
+      "rating": 4.92,
+      "count": 12
     },
     "salt-flats-323": {
       "rating": 4.85,
