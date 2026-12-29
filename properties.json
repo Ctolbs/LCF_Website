@@ -17,6 +17,7 @@
       "beds": 1,
       "baths": 1,
       "sleeps": 4,
+      "license": "LIC2026-02877",
       "rating": "4.9",
       "review_count": "143",
       "features": [
@@ -203,6 +204,7 @@
       "beds": 1,
       "baths": 1,
       "sleeps": 4,
+      "license": "LIC2026-02874",
       "rating": "4.89",
       "review_count": "96",
       "features": [
@@ -284,6 +286,7 @@
       "beds": 2,
       "baths": 2.5,
       "sleeps": 6,
+      "license": "LIC2026-02881",
       "rating": "4.84",
       "review_count": "187",
       "features": [
@@ -697,6 +700,7 @@
       "beds": 3,
       "baths": 3.5,
       "sleeps": 6,
+      "license": "LIC2026-02000",
       "rating": "4.99",
       "review_count": "96",
       "features": [
@@ -831,6 +835,7 @@
       "beds": 1,
       "baths": 1,
       "sleeps": 3,
+      "license": "LIC2026-02883",
       "rating": "4.71",
       "review_count": "21",
       "features": [
@@ -1239,6 +1244,7 @@
       "beds": 1,
       "baths": 1,
       "sleeps": 4,
+      "license": "LIC2026-02875",
       "rating": "4.88",
       "review_count": "155",
       "features": [
@@ -1911,6 +1917,7 @@
       "beds": 2,
       "baths": 2.5,
       "sleeps": 6,
+      "license": "LIC2026-02879",
       "rating": "4.87",
       "review_count": "260",
       "features": [
@@ -2015,6 +2022,7 @@
       "beds": 2,
       "baths": 2.5,
       "sleeps": 6,
+      "license": "LIC2026-02878",
       "rating": "4.9",
       "review_count": "300",
       "features": [
@@ -2382,6 +2390,7 @@
       "beds": 1,
       "baths": 1,
       "sleeps": 3,
+      "license": "LIC2026-02885",
       "rating": "4.92",
       "review_count": "12",
       "features": [
