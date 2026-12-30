@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "total_reviews": 4287,
   "average_rating": 4.88,
   "by_source": {
@@ -25,12 +25,12 @@
       "city": "slc"
     },
     "9line": {
-      "count": 1958,
+      "count": 1956,
       "rating": 4.87,
       "city": "slc"
     },
     "downtown": {
-      "count": 1059,
+      "count": 1060,
       "rating": 4.86,
       "city": "slc"
     },
