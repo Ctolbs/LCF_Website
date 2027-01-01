@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-31",
-  "total_reviews": 4287,
-  "average_rating": 4.88,
+  "updated": "2027-01-01",
+  "total_reviews": 4288,
+  "average_rating": 4.87,
   "by_source": {
-    "airbnb": 3502,
+    "airbnb": 3503,
     "direct": 20,
     "booking": 7,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3919,
+      "count": 3920,
       "rating": 4.87
     },
     "detroit": {
@@ -30,8 +30,8 @@
       "city": "slc"
     },
     "downtown": {
-      "count": 1060,
-      "rating": 4.86,
+      "count": 1061,
+      "rating": 4.85,
       "city": "slc"
     },
     "sugarhood": {
@@ -148,8 +148,8 @@
       "count": 12
     },
     "salt-flats-323": {
-      "rating": 4.85,
-      "count": 151
+      "rating": 4.83,
+      "count": 152
     }
   }
 }
