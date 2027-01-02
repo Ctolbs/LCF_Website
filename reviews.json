@@ -1,16 +1,16 @@
 {
-  "updated": "2027-01-01",
-  "total_reviews": 4288,
+  "updated": "2027-01-02",
+  "total_reviews": 4292,
   "average_rating": 4.87,
   "by_source": {
-    "airbnb": 3503,
+    "airbnb": 3507,
     "direct": 20,
     "booking": 7,
     "vrbo": 758
   },
   "by_city": {
     "slc": {
-      "count": 3920,
+      "count": 3924,
       "rating": 4.87
     },
     "detroit": {
@@ -20,17 +20,17 @@
   },
   "by_hood": {
     "granary": {
-      "count": 816,
+      "count": 815,
       "rating": 4.88,
       "city": "slc"
     },
     "9line": {
-      "count": 1956,
+      "count": 1960,
       "rating": 4.87,
       "city": "slc"
     },
     "downtown": {
-      "count": 1061,
+      "count": 1062,
       "rating": 4.85,
       "city": "slc"
     },
@@ -61,11 +61,11 @@
     },
     "downtown-townhouse": {
       "rating": 4.84,
-      "count": 187
+      "count": 188
     },
     "downtown-townhome": {
       "rating": 4.85,
-      "count": 252
+      "count": 253
     },
     "brick-studio": {
       "rating": 4.78,
@@ -117,7 +117,7 @@
     },
     "downtown-designer-2king": {
       "rating": 4.81,
-      "count": 197
+      "count": 198
     },
     "downtown-mountain-studio": {
       "rating": 4.74,
@@ -149,7 +149,7 @@
     },
     "salt-flats-323": {
       "rating": 4.83,
-      "count": 152
+      "count": 153
     }
   }
 }
